@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blox Fruit V4 - Cho thuê acc Roblox</title>
+    <!-- Font Awesome cho icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #0b0e1a;
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1a1f2f;
+            padding: 12px 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.15);
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f7b731, #f5a623);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+        .logo i {
+            -webkit-text-fill-color: initial;
+            color: #f7b731;
+            margin-right: 8px;
+        }
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #2a3045;
+            padding: 6px 18px 6px 14px;
+            border-radius: 40px;
+            font-size: 15px;
+        }
+        .user-info i {
+            color: #f7b731;
+        }
+        .balance {
+            color: #7dffb3;
+            font-weight: 600;
+        }
+        .btn {
+            padding: 8px 22px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+            background: #2a3045;
+            color: #fff;
+        }
+        .btn-primary {
+            background: #f7b731;
+            color: #1a1f2f;
+        }
+        .btn-primary:hover {
+            background: #f5a623;
+            transform: scale(1.02);
+        }
+        .btn-danger {
+            background: #e74c3c;
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #f7b731;
+            color: #f7b731;
+        }
+        .btn-outline:hover {
+            background: #f7b731;
+            color: #1a1f2f;
+        }
+        /* Modal chung */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+        .modal {
+            background: #1a1f2f;
+            padding: 30px 35px;
+            border-radius: 30px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            position: relative;
+            animation: slideDown 0.25s ease;
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #f7b731;
+        }
+        .modal input {
+            width: 100%;
+            padding: 12px 18px;
+            margin: 8px 0 16px;
+            border: none;
+            border-radius: 30px;
+            background: #2a3045;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+        .modal input::placeholder {
+            color: #7a829c;
+        }
+        .modal .btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            margin-top: 8px;
+        }
+        .modal .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 26px;
+            cursor: pointer;
+            color: #7a829c;
+            transition: 0.2s;
+        }
+        .modal .close-modal:hover {
+            color: #fff;
+        }
+        .switch-auth {
+            text-align: center;
+            margin-top: 15px;
+            color: #b0b8d0;
+            font-size: 14px;
+        }
+        .switch-auth span {
+            color: #f7b731;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        /* Danh sách gói */
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .package-card {
+            background: #1a1f2f;
+            border-radius: 24px;
+            padding: 20px 18px 25px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+            transition: 0.2s;
+            border: 1px solid #2a3045;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .package-card:hover {
+            transform: translateY(-6px);
+            border-color: #f7b731;
+            box-shadow: 0 10px 30px rgba(247, 183, 49, 0.15);
+        }
+        .package-img {
+            width: 100%;
+            height: 130px;
+            background: #2a3045;
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            color: #f7b731;
+            margin-bottom: 12px;
+            background-image: linear-gradient(145deg, #2a3045, #1e2437);
+        }
+        .package-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 6px 0 4px;
+            color: #fff;
+        }
+        .package-desc {
+            font-size: 13px;
+            color: #b0b8d0;
+            margin-bottom: 10px;
+            min-height: 40px;
+        }
+        .package-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #7dffb3;
+            margin: 4px 0;
+        }
+        .package-old-price {
+            font-size: 15px;
+            color: #8f97b0;
+            text-decoration: line-through;
+            margin-left: 10px;
+            font-weight: 400;
+        }
+        .package-btn {
+            margin-top: 12px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 40px;
+            background: #f7b731;
+            color: #1a1f2f;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .package-btn:hover {
+            background: #f5a623;
+            transform: scale(1.02);
+        }
+        .package-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #5a627a;
+            font-size: 14px;
+            border-top: 1px solid #2a3045;
+            padding-top: 25px;
+        }
+        /* thông báo */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a1f2f;
+            padding: 14px 30px;
+            border-radius: 40px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.7);
+            border-left: 5px solid #f7b731;
+            color: #fff;
+            font-weight: 500;
+            z-index: 1000;
+            display: none;
+            max-width: 90%;
+            text-align: center;
+        }
+        .toast.success {
+            border-left-color: #7dffb3;
+        }
+        .toast.error {
+            border-left-color: #e74c3c;
+        }
+        .toast.show {
+            display: block;
+        }
+        /* responsive */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .user-area {
+                justify-content: center;
+            }
+            .modal {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast thông báo -->
+    <div id="toast" class="toast"></div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-gamepad"></i> BloxFruit.V4
+        </div>
+        <div class="user-area">
+            <div class="user-info" id="userInfo">
+                <i class="fas fa-user-circle"></i>
+                <span id="usernameDisplay">Khách</span>
+                <i class="fas fa-coins" style="margin-left: 10px;"></i>
+                <span class="balance" id="balanceDisplay">0</span>
+            </div>
+            <button class="btn btn-outline" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Đăng nhập</button>
+            <button class="btn btn-primary" id="depositBtn"><i class="fas fa-plus-circle"></i> Nạp tiền</button>
+            <button class="btn btn-danger" id="logoutBtn" style="display:none;"><i class="fas fa-sign-out-alt"></i> Đăng xuất</button>
+        </div>
+    </header>
+
+    <h2 style="margin-bottom: 8px; color: #f7b731;"><i class="fas fa-crown"></i> Gói thuê tài khoản V4</h2>
+    <p style="color: #b0b8d0; margin-bottom: 10px;">Chọn gói phù hợp, thanh toán bằng số dư trong ví</p>
+
+    <!-- Danh sách gói -->
+    <div class="package-grid" id="packageGrid">
+        <!-- Dữ liệu sẽ được render bằng JS -->
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <i class="fas fa-shield-alt"></i> Bảo mật tuyệt đối · Hỗ trợ 24/7
+    </div>
+
+    <!-- ====== MODAL ĐĂNG NHẬP / ĐĂNG KÝ ====== -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal">
+            <span class="close-modal" id="closeAuthModal">&times;</span>
+            <h2 id="authModalTitle">Đăng nhập</h2>
+            <input type="text" id="authUsername" placeholder="Tên đăng nhập">
+            <input type="password" id="authPassword" placeholder="Mật khẩu">
+            <button class="btn btn-primary" id="authSubmitBtn">Đăng nhập</button>
+            <div class="switch-auth">
+                <span id="switchAuthText">Chưa có tài khoản? <span id="switchAuthLink">Đăng ký</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== MODAL NẠP TIỀN ====== -->
+    <div class="modal-overlay" id="depositModal">
+        <div class="modal">
+            <span class="close-modal" id="closeDepositModal">&times;</span>
+            <h2><i class="fas fa-coins"></i> Nạp tiền</h2>
+            <p style="color: #b0b8d0; text-align: center; margin-bottom: 15px;">Nhập số tiền bạn muốn nạp (VNĐ)</p>
+            <input type="number" id="depositAmount" placeholder="Số tiền" min="1000" value="10000">
+            <button class="btn btn-primary" id="depositSubmitBtn">Nạp ngay</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ----- DỮ LIỆU GÓI (từ ảnh) -----
+            const packages = [
+                {
+                    id: 1,
+                    title: 'TÀI KHOẢN CÓ TỘC V4 CỰC VIP',
+                    desc: 'Acc V4 siêu vip, nhiều vật phẩm',
+                    price: 39000,
+                    oldPrice: 199999,
+                    icon: 'fa-dragon'
+                },
+                {
+                    id: 2,
+                    title: 'TÀI KHOẢN CÓ V4 FULL GEAR',
+                    desc: 'Full trang bị, sẵn sàng chiến',
+                    price: 69000,
+                    oldPrice: 99999,
+                    icon: 'fa-hat-wizard'
+                },
+                {
+                    id: 3,
+                    title: 'GAD SONG KIẾM + TỘC CYBORG',
+                    desc: 'Song kiếm + tộc Cyborg hoặc Quý full gear',
+                    price: 99000,
+                    oldPrice: 700000,
+                    icon: 'fa-robot'
+                },
+                {
+                    id: 4,
+                    title: 'NHỚ CÀI GMAIL NHA ANH EM',
+                    desc: 'Hỗ trợ cài Gmail bảo mật',
+                    price: 49000,
+                    oldPrice: 49999,
+                    icon: 'fa-envelope'
+                },
+                {
+                    id: 5,
+                    title: 'TÀI KHOẢN CÓ TỘC V4 FULL GEAR',
+                    desc: 'V4 full gear, giá cực hời',
+                    price: 49000,
+                    oldPrice: 49999,
+                    icon: 'fa-crown'
+                },
+                {
+                    id: 6,
+                    title: 'GOD SONG KIẾM + TỘC CYBORG',
+                    desc: 'God song kiếm, tộc Cyborg hoặc Quý full gear',
+                    price: 99000,
+                    oldPrice: 700000,
+                    icon: 'fa-skull'
+                }
+            ];
+
+            // ----- STATE -----
+            let currentUser = null; // { username, password, balance }
+            let isLogin = false;
+
+            // DOM refs
+            const packageGrid = document.getElementById('packageGrid');
+            const usernameDisplay = document.getElementById('usernameDisplay');
+            const balanceDisplay = document.getElementById('balanceDisplay');
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const depositBtn = document.getElementById('depositBtn');
+
+            // Auth modal
+            const authModal = document.getElementById('authModal');
+            const closeAuthModal = document.getElementById('closeAuthModal');
+            const authModalTitle = document.getElementById('authModalTitle');
+            const authUsername = document.getElementById('authUsername');
+            const authPassword = document.getElementById('authPassword');
+            const authSubmitBtn = document.getElementById('authSubmitBtn');
+            const switchAuthLink = document.getElementById('switchAuthLink');
+            const switchAuthText = document.getElementById('switchAuthText');
+
+            // Deposit modal
+            const depositModal = document.getElementById('depositModal');
+            const closeDepositModal = document.getElementById('closeDepositModal');
+            const depositAmount = document.getElementById('depositAmount');
+            const depositSubmitBtn = document.getElementById('depositSubmitBtn');
+
+            const toast = document.getElementById('toast');
+
+            let authMode = 'login'; // 'login' or 'register'
+
+            // ----- UTILITY -----
+            function showToast(msg, type = 'info') {
+                toast.textContent = msg;
+                toast.className = 'toast show ' + type;
+                setTimeout(() => {
+                    toast.className = 'toast';
+                }, 3500);
+            }
+
+            function updateUI() {
+                if (isLogin && currentUser) {
+                    usernameDisplay.textContent = currentUser.username;
+                    balanceDisplay.textContent = currentUser.balance.toLocaleString();
+                    loginBtn.style.display = 'none';
+                    logoutBtn.style.display = 'inline-block';
+                    depositBtn.style.display = 'inline-block';
+                } else {
+                    usernameDisplay.textContent = 'Khách';
+                    balanceDisplay.textContent = '0';
+                    loginBtn.style.display = 'inline-block';
+                    logoutBtn.style.display = 'none';
+                    depositBtn.style.display = 'none';
+                }
+                renderPackages();
+            }
+
+            // Lưu user vào localStorage
+            function saveUsers(users) {
+                localStorage.setItem('blox_users', JSON.stringify(users));
+            }
+
+            function getUsers() {
+                const data = localStorage.getItem('blox_users');
+                return data ? JSON.parse(data) : {};
+            }
+
+            function saveCurrentUser() {
+                if (currentUser) {
+                    localStorage.setItem('blox_current_user', JSON.stringify(currentUser));
+                } else {
+                    localStorage.removeItem('blox_current_user');
+                }
+            }
+
+            function loadCurrentUser() {
+                const data = localStorage.getItem('blox_current_user');
+                if (data) {
+                    try {
+                        const user = JSON.parse(data);
+                        // kiểm tra user có tồn tại trong danh sách không (đồng bộ)
+                        const users = getUsers();
+                        if (users[user.username] && users[user.username].password === user.password) {
+                            currentUser = { ...user };
+                            isLogin = true;
+                            // cập nhật balance từ users (phòng trường hợp thay đổi)
+                            currentUser.balance = users[user.username].balance;
+                            return true;
+                        } else {
+                            localStorage.removeItem('blox_current_user');
+                        }
+                    } catch (e) {}
+                }
+                return false;
+            }
+
+            function syncUserBalance() {
+                if (isLogin && currentUser) {
+                    const users = getUsers();
+                    if (users[currentUser.username]) {
+                        users[currentUser.username].balance = currentUser.balance;
+                        saveUsers(users);
+                        saveCurrentUser();
+                    }
+                }
+            }
+
+            // ----- RENDER GÓI -----
+            function renderPackages() {
+                let html = '';
+                packages.forEach(pkg => {
+                    const canBuy = isLogin && currentUser.balance >= pkg.price;
+                    html += `
+                        <div class="package-card">
+                            <div class="package-img">
+                                <i class="fas ${pkg.icon}"></i>
+                            </div>
+                            <div class="package-title">${pkg.title}</div>
+                            <div class="package-desc">${pkg.desc}</div>
+                            <div>
+                                <span class="package-price">${pkg.price.toLocaleString()}₫</span>
+                                <span class="package-old-price">${pkg.oldPrice.toLocaleString()}₫</span>
+                            </div>
+                            <button class="package-btn" data-id="${pkg.id}" ${!canBuy ? 'disabled' : ''}>
+                                ${canBuy ? 'Thuê ngay' : (isLogin ? 'Không đủ tiền' : 'Đăng nhập')}
+                            </button>
+                        </div>
+                    `;
+                });
+                packageGrid.innerHTML = html;
+
+                // Gán sự kiện cho nút thuê
+                document.querySelectorAll('.package-btn').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        const id = parseInt(this.dataset.id);
+                        const pkg = packages.find(p => p.id === id);
+                        if (!pkg) return;
+                        if (!isLogin) {
+                            showToast('Vui lòng đăng nhập để thuê acc!', 'error');
+                            openAuthModal('login');
+                            return;
+                        }
+                        if (currentUser.balance < pkg.price) {
+                            showToast('Số dư không đủ! Vui lòng nạp thêm.', 'error');
+                            return;
+                        }
+                        // Xác nhận thuê
+                        if (confirm(`Bạn muốn thuê gói: ${pkg.title} với giá ${pkg.price.toLocaleString()}₫?`)) {
+                            // Trừ tiền
+                            currentUser.balance -= pkg.price;
+                            syncUserBalance();
+                            updateUI();
+                            showToast(`✅ Thuê thành công gói "${pkg.title}"!`, 'success');
+                        }
+                    });
+                });
+            }
+
+            // ----- AUTH MODAL -----
+            function openAuthModal(mode = 'login') {
+                authMode = mode;
+                if (mode === 'login') {
+                    authModalTitle.textContent = 'Đăng nhập';
+                    authSubmitBtn.textContent = 'Đăng nhập';
+                    switchAuthText.innerHTML = `Chưa có tài khoản? <span id="switchAuthLink">Đăng ký</span>`;
+                } else {
+                    authModalTitle.textContent = 'Đăng ký';
+                    authSubmitBtn.textContent = 'Đăng ký';
+                    switchAuthText.innerHTML = `Đã có tài khoản? <span id="switchAuthLink">Đăng nhập</span>`;
+                }
+                // Gán lại sự kiện cho link switch
+                document.getElementById('switchAuthLink').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (authMode === 'login') {
+                        openAuthModal('register');
+                    } else {
+                        openAuthModal('login');
+                    }
+                });
+                authUsername.value = '';
+                authPassword.value = '';
+                authModal.style.display = 'flex';
+            }
+
+            function closeAuthModalFunc() {
+                authModal.style.display = 'none';
+            }
+
+            function handleAuthSubmit() {
+                const username = authUsername.value.trim();
+                const password = authPassword.value.trim();
+                if (!username || !password) {
+                    showToast('Vui lòng điền đầy đủ thông tin!', 'error');
+                    return;
+                }
+                const users = getUsers();
+
+                if (authMode === 'register') {
+                    if (users[username]) {
+                        showToast('Tên đăng nhập đã tồn tại!', 'error');
+                        return;
+                    }
+                    users[username] = { password, balance: 5000 }; // tặng 5000đ khi đăng ký
+                    saveUsers(users);
+                    showToast('Đăng ký thành công! Bạn được tặng 5,000₫', 'success');
+                    // tự động đăng nhập
+                    currentUser = { username, password, balance: 5000 };
+                    isLogin = true;
+                    saveCurrentUser();
+                    updateUI();
+                    closeAuthModalFunc();
+                } else {
+                    // login
+                    if (!users[username] || users[username].password !== password) {
+                        showToast('Sai tên đăng nhập hoặc mật khẩu!', 'error');
+                        return;
+                    }
+                    currentUser = { username, password, balance: users[username].balance };
+                    isLogin = true;
+                    saveCurrentUser();
+                    showToast(`Chào mừng ${username}!`, 'success');
+                    updateUI();
+                    closeAuthModalFunc();
+                }
+            }
+
+            // ----- DEPOSIT MODAL -----
+            function openDepositModal() {
+                if (!isLogin) {
+                    showToast('Vui lòng đăng nhập trước!', 'error');
+                    return;
+                }
+                depositAmount.value = 10000;
+                depositModal.style.display = 'flex';
+            }
+
+            function closeDepositModalFunc() {
+                depositModal.style.display = 'none';
+            }
+
+            function handleDeposit() {
+                let amount = parseInt(depositAmount.value);
+                if (isNaN(amount) || amount < 1000) {
+                    showToast('Số tiền nạp tối thiểu 1,000₫', 'error');
+                    return;
+                }
+                if (!isLogin) {
+                    showToast('Vui lòng đăng nhập!', 'error');
+                    return;
+                }
+                currentUser.balance += amount;
+                syncUserBalance();
+                updateUI();
+                showToast(`✅ Nạp thành công ${amount.toLocaleString()}₫!`, 'success');
+                closeDepositModalFunc();
+            }
+
+            // ----- LOGOUT -----
+            function logout() {
+                isLogin = false;
+                currentUser = null;
+                localStorage.removeItem('blox_current_user');
+                updateUI();
+                showToast('Đã đăng xuất.', 'info');
+            }
+
+            // ----- INIT -----
+            function init() {
+                // Load session
+                if (loadCurrentUser()) {
+                    isLogin = true;
+                    // đồng bộ balance
+                    const users = getUsers();
+                    if (users[currentUser.username]) {
+                        currentUser.balance = users[currentUser.username].balance;
+                    }
+                } else {
+                    isLogin = false;
+                    currentUser = null;
+                }
+                updateUI();
+
+                // Event listeners
+                loginBtn.addEventListener('click', () => openAuthModal('login'));
+                logoutBtn.addEventListener('click', logout);
+                depositBtn.addEventListener('click', openDepositModal);
+
+                closeAuthModal.addEventListener('click', closeAuthModalFunc);
+                authModal.addEventListener('click', function(e) {
+                    if (e.target === this) closeAuthModalFunc();
+                });
+
+                closeDepositModal.addEventListener('click', closeDepositModalFunc);
+                depositModal.addEventListener('click', function(e) {
+                    if (e.target === this) closeDepositModalFunc();
+                });
+
+                authSubmitBtn.addEventListener('click', handleAuthSubmit);
+                // Enter key cho auth
+                authPassword.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') handleAuthSubmit();
+                });
+                authUsername.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') handleAuthSubmit();
+                });
+
+                depositSubmitBtn.addEventListener('click', handleDeposit);
+                depositAmount.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') handleDeposit();
+                });
+
+                // Sửa lại sự kiện switch auth (sẽ được gán lại mỗi lần mở modal)
+            }
+
+            // Gọi init khi DOM sẵn sàng
+            document.addEventListener('DOMContentLoaded', init);
+        })();
+    </script>
+
+</body>
+</html>
